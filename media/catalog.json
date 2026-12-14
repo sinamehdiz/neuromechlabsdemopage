@@ -1,0 +1,6 @@
+[
+  {"id":"D02-150-ascend","height":150,"mass":50,"task":"ascend","video":"media/D02-150-ascend/video.mp4","plots":{"kinematics":"media/D02-150-ascend/kinematics.png","kinetics":"media/D02-150-ascend/kinetics.png","muscle_activity":"media/D02-150-ascend/muscle_activity.png"}},
+  {"id":"D02-150-descend","height":150,"mass":50,"task":"descend","video":"media/D02-150-descend/video.mp4","plots":{"kinematics":"media/D02-150-descend/kinematics.png","kinetics":"media/D02-150-descend/kinetics.png","muscle_activity":"media/D02-150-descend/muscle_activity.png"}},
+  {"id":"D02-180-ascend","height":180,"mass":75,"task":"ascend","video":"media/D02-180-ascend/video.mp4","plots":{"kinematics":"media/D02-180-ascend/kinematics.png","kinetics":"media/D02-180-ascend/kinetics.png","muscle_activity":"media/D02-180-ascend/muscle_activity.png"}},
+  {"id":"D02-180-descend","height":180,"mass":75,"task":"descend","video":"media/D02-180-descend/video.mp4","plots":{"kinematics":"media/D02-180-descend/kinematics.png","kinetics":"media/D02-180-descend/kinetics.png","muscle_activity":"media/D02-180-descend/muscle_activity.png"}}
+]

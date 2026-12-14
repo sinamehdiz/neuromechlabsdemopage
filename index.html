@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore saved stair-movement simulations and their biomechanical comparisons.">
+    <title>Movement Digital Twins | Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Movement Digital Twins</p>
+        <h1>Explore movement.</h1>
+        <p class="intro">Two scaled models. Two stair tasks. Explore the saved policy rollouts alongside their biomechanical comparisons.</p>
+      </header>
+
+      <form class="controls" aria-label="Demo options">
+        <label>Model height
+          <select id="height" disabled>
+            <option value="150">150 cm</option>
+            <option value="180">180 cm</option>
+          </select>
+        </label>
+        <label>Task
+          <select id="task" disabled>
+            <option value="ascend">Stair ascent</option>
+            <option value="descend">Stair descent</option>
+          </select>
+        </label>
+        <label>Plots
+          <select id="plot" disabled>
+            <option value="kinematics">Joint angles &amp; velocities</option>
+            <option value="kinetics">Ground-reaction forces</option>
+            <option value="muscle_activity">Muscle activity</option>
+            <option value="all">All plots</option>
+          </select>
+        </label>
+      </form>
+
+      <p id="status" role="status">Loading demo...</p>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <div id="results" class="results" hidden>
+        <section class="video-panel" aria-labelledby="run-title">
+          <div class="panel-heading">
+            <p class="eyebrow">Recorded policy rollout</p>
+            <h2 id="run-title"></h2>
+            <p id="run-details" class="muted"></p>
+          </div>
+          <video id="video" controls autoplay muted loop playsinline preload="metadata"
+            aria-label="Saved policy rollout">
+            Your browser does not support embedded video.
+          </video>
+          <p id="video-error" class="error" role="alert" hidden></p>
+          <p class="caption">Use the video controls to play, pause, or seek. This is saved playback, not a live simulation.</p>
+        </section>
+        <section class="plot-panel" aria-labelledby="plots-title">
+          <div class="panel-heading">
+            <p class="eyebrow">Measured versus synthetic</p>
+            <h2 id="plots-title">Biomechanical comparisons</h2>
+            <p class="muted">Original saved plots. Open an image for full detail.</p>
+          </div>
+          <div id="plots"></div>
+        </section>
+      </div>
+
+      <aside class="limitations" aria-labelledby="limitations-title">
+        <h2 id="limitations-title">How to interpret this demo</h2>
+        <p>Exploratory comparison of one saved rollout per model and task, not independent or clinical validation. Both model heights use the same D02 measured reference, which also supplied the policy targets.</p>
+        <ul>
+          <li>The 150 cm model has a mass of 50 kg; the 180 cm model has a mass of 75 kg. These are not measurements from two different subjects.</li>
+          <li>Gaps in force measurements mean missing data, not zero force.</li>
+          <li>Peak-normalized EMG and muscle activation compare timing and shape, not amplitude.</li>
+          <li>Plots show the full saved comparison; they do not animate or track the video playhead.</li>
+        </ul>
+      </aside>
+
+      <footer class="references" aria-labelledby="references-title">
+        <h2 id="references-title">References &amp; acknowledgments</h2>
+        <p>This demo builds on the following simulation tools, body model, pretrained policy, and recorded movement data.</p>
+        <ol>
+          <li>
+            <strong>MyoSuite.</strong> Caggiano, V., Wang, H., Durandau, G., Sartori, M., &amp; Kumar, V. (2022).
+            <cite>MyoSuite -- A contact-rich simulation suite for musculoskeletal motor control.</cite>
+            Learning for Dynamics and Control (L4DC).
+            <a href="https://arxiv.org/abs/2205.13600">Paper</a> /
+            <a href="https://github.com/MyoHub/myosuite">Software</a>.
+          </li>
+          <li>
+            <strong>MyoFullBody model / MuscleMimic.</strong> Li, C., Wang, C., Ziliotto, B., Simos, M., Kovecses, J., Durandau, G., &amp; Mathis, A. (2026).
+            <cite>Towards Embodied AI with MuscleMimic: Unlocking full-body musculoskeletal motor learning at scale.</cite>
+            arXiv:2603.25544.
+            <a href="https://arxiv.org/abs/2603.25544">Paper</a> /
+            <a href="https://github.com/amathislab/musclemimic#available-models">Model source</a>.
+            The displayed rollouts use scaled variants of MyoFullBody.
+          </li>
+          <li>
+            <strong>TERRA pretrained policy.</strong> Simos, M., Li, C., Ziliotto, B., &amp; Mathis, A. (2026).
+            <cite>TERRA: Terrain-Aware Reconstruction, Retargeting and Control for Musculoskeletal Locomotion.</cite>
+            arXiv:2609.38653.
+            <a href="https://arxiv.org/abs/2609.38653">Paper</a> /
+            <a href="https://cnai.epfl.ch/terra/">Project</a> /
+            <a href="https://huggingface.co/merc-s/TERRA-4B/tree/b89a604d0687549f2678bb1b6a436dea058cd8b9">TERRA-4B checkpoint used</a>.
+            These videos show saved rollouts, not policies running in the browser.
+          </li>
+          <li>
+            <strong>Darmstadt stair ambulation dataset.</strong> Grimmer, M., Zhao, G., Zeiss, J., Weigand, F., Lamm, S., Steil, M., &amp; Heller, A. (2023).
+            <cite>Darmstadt stair ambulation dataset including level walking, stair ascent, stair descent and gait transitions at three stair heights.</cite>
+            TUdatalib, Technical University of Darmstadt.
+            <a href="https://doi.org/10.48328/tudatalib-1182">Dataset / DOI: 10.48328/tudatalib-1182</a>.
+            This demo uses D02, configuration 1, trial 1, for stair ascent and descent.
+          </li>
+        </ol>
+        <p>All third-party software, models, checkpoints, and datasets remain subject to their providers' licenses and access terms. Attribution does not imply endorsement.</p>
+      </footer>
+    </main>
+  </body>
+</html>
